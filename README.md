@@ -1,36 +1,44 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# PulmoVerde
 
-## Getting Started
+Sitio del CBAM con un **bot RAG** (OpenAI `gpt-4o-mini` + embeddings sobre Supabase)
+y un **panel de administración** para curar su base de conocimiento.
+Next.js 16 (App Router) · TypeScript · Tailwind · Supabase · desplegado en Vercel.
 
-First, run the development server:
+> 🔴 **Este repositorio es PÚBLICO.** No se escriben credenciales aquí — ni completas
+> ni en prefijo. Verificado el 2026-08-27: el historial completo no contiene ninguna.
+
+## Rutas
+
+| Ruta | Qué es |
+|---|---|
+| `/` | Sitio público |
+| `/admin` | Panel de administración (login por contraseña, cookie httpOnly de 8 h) |
+| `POST /api/chat` | El bot RAG |
+| `POST /api/compromisos` | Alta de compromisos |
+| `POST /api/admin/login` | Login del panel |
+| `GET/POST /api/admin/documents` | Curación de la base de conocimiento |
+| `POST /api/admin/reindex` | Re-generación de embeddings |
+| `GET /api/admin/stats` | Métricas del panel |
+
+## Arranque
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev        # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+La página de entrada es `src/app/page.tsx` (este proyecto usa `src/`).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Configuración
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Las cinco variables y el orden de los pasos están en **[`SETUP.md`](SETUP.md)**:
+migración de Supabase → variables en Vercel → primer deploy → carga del conocimiento.
 
-## Learn More
+`ADMIN_PASSWORD` **no tiene valor por defecto**: si falta, `isAdminAuthed()` devuelve
+`false` y el panel rechaza todo (`src/lib/admin-auth.ts:7-8`). Falla cerrado a propósito.
 
-To learn more about Next.js, take a look at the following resources:
+## Base de datos
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+`supabase/migrations/001_rag_documents.sql` crea `rag_documents` (base de conocimiento)
+y `chat_conversations` (registro de preguntas), con RLS: lectura pública, escritura solo
+con `service_role`.

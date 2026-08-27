@@ -1,3 +1,9 @@
+> 🔴 **Este repositorio es PÚBLICO.** Nada de lo que se escriba aquí es privado.
+> Verificado el 2026-08-27: el historial completo no contiene ninguna credencial
+> completa. Hasta hoy este archivo sí llevaba el **prefijo** de una clave de OpenAI
+> (`sk-proj-…`), que se retiró — un prefijo no sirve para autenticarse, pero sí para
+> confirmarle a alguien que la clave existe y de qué proyecto es.
+
 # PulmoVerde — Setup post-rediseño
 
 Esta guía es para terminar el deploy del **bot RAG** (gpt-4o-mini +
@@ -21,9 +27,9 @@ Project → Settings → Environment Variables. Agrega para
 
 | Variable                     | Valor                                                                                  |
 | ---------------------------- | -------------------------------------------------------------------------------------- |
-| `OPENAI_API_KEY`             | (la que vive en Kee — `sk-proj-vRhGGYL...`)                                            |
+| `OPENAI_API_KEY`             | la clave de OpenAI del proyecto (no se transcribe aquí: **este repositorio es público**) |
 | `SUPABASE_SERVICE_ROLE_KEY`  | el service_role del paso 1                                                             |
-| `ADMIN_PASSWORD`             | algo robusto — por defecto en local es `pulmoverde-2026`                               |
+| `ADMIN_PASSWORD`             | algo robusto. **No hay default**: sin esta variable el login del panel rechaza todo (`src/lib/admin-auth.ts`) |
 | `NEXT_PUBLIC_SUPABASE_URL`   | (ya estaba) `https://yuphpmqhmrtigyfxfstu.supabase.co`                                 |
 | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | (ya estaba)                                                                          |
 
